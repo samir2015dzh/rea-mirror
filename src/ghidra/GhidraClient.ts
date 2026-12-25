@@ -1408,6 +1408,7 @@ export class GhidraClient {
     this.#startupOutputCheckpoint = this.#process.checkpointOutput();
     const completed = await this.#connectAndHandshake(endpoint, deadline);
     if (!completed.ok) return this.#startupFailure(completed.error, deadline);
+    await launched.value.onReady?.();
     try {
       await this.#lineage.observe(this.#launch);
     } catch (cause: unknown) {
